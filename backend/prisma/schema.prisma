@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
+  name     String
+  email    String  @unique
+  password String
+  
+  // Um usuário pode ter VÁRIOS hábitos (Lista)
+  habits   Habit[] 
+}
+
+model Habit {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String   // Ex: "Beber Água"
+  description String?  // Ex: "2 Litros por dia" (Opcional)
+  createdAt   DateTime @default(now())
+  
+  // Relacionamento: Este hábito pertence a UM usuário
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id])
+
+  // Um hábito pode ter VÁRIAS marcações de dias concluídos
+  logs        HabitLog[]
+}
+
+model HabitLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  date      DateTime @default(now()) // O dia e hora que a pessoa clicou no check
+  
+  // Relacionamento: Esta marcação pertence a UM hábito
+  habitId   String   @db.ObjectId
+  habit     Habit    @relation(fields: [habitId], references: [id])
+}

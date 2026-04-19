@@ -1,0 +1,42 @@
+<div class="min-h-screen flex items-center justify-center bg-slate-100">
+
+  <div class="bg-white p-8 rounded-xl shadow-lg w-96">
+    <h2 class="text-3xl font-bold mb-6 text-center text-indigo-600">Criar Conta</h2>
+    <p class="text-center text-gray-500 mb-8">Junte-se à Plataforma Hábitos IA</p>
+
+    <form class="flex flex-col gap-4">
+
+      <div>
+        <label class="block text-gray-700 text-sm font-bold mb-2">Nome</label>
+        <input type="text" placeholder="Seu nome completo"
+               name="name" [(ngModel)]="name"
+               class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+      </div>
+
+      <div>
+        <label class="block text-gray-700 text-sm font-bold mb-2">E-mail</label>
+        <input type="email" placeholder="Seu e-mail"
+               name="email" [(ngModel)]="email"
+               class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+      </div>
+
+      <div>
+        <label class="block text-gray-700 text-sm font-bold mb-2">Senha</label>
+        <input type="password" placeholder="Crie uma senha"
+               name="password" [(ngModel)]="password"
+               class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+      </div>
+
+      <button type="button" (click)="fazerCadastro()"
+              class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition mt-4 shadow-md">
+        Cadastrar
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-gray-600">
+      Já tem uma conta?
+      <a routerLink="/login" class="text-indigo-600 font-semibold hover:underline cursor-pointer">Faça Login</a>
+    </p>
+  </div>
+
+</div>
